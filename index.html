@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpritePrompt Studio 16-bit — Arcade Sprite Sheet Prompt Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <span>16</span>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <h1>SpritePrompt Studio <span class="brand-tag">16-BIT PRO</span></h1>
+        </div>
+        <p>Montador Modular de Sprite Sheets para Gemini / Imagen &amp; ChatGPT / GPT Image</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="lang-toggle" role="group" aria-label="Idioma do prompt">
+        <button type="button" class="lang-btn active" data-lang="en">Prompt: English (Rec.)</button>
+        <button type="button" class="lang-btn" data-lang="pt">Prompt: Português</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- PAINEL ESQUERDO: CONTROLES -->
+    <aside class="control-panel">
+      <!-- PERFIS DE PERSONAGEM -->
+      <section class="card profile-card" aria-label="Perfis de Personagem">
+        <div class="card-header-compact">
+          <div class="card-title-inline">
+            <span class="step-dot">★</span>
+            <span>Perfis de Personagem</span>
+          </div>
+          <span class="profile-count" id="profileCount">0 salvos</span>
+        </div>
+
+        <div class="profile-bar">
+          <select id="profileSelect" aria-label="Selecionar perfil salvo">
+            <option value="">— Carregar perfil salvo —</option>
+          </select>
+          <button type="button" class="btn btn-icon" id="deleteProfileBtn" title="Excluir perfil selecionado" aria-label="Excluir perfil selecionado" disabled>🗑</button>
+        </div>
+
+        <div class="profile-save-row">
+          <input type="text" id="profileNameInput" placeholder="Nome do perfil (ex: Ryu Cyber)" aria-label="Nome do perfil de personagem" />
+          <button type="button" class="btn btn-accent-subtle" id="saveProfileBtn">Salvar</button>
+        </div>
+      </section>
+
+      <!-- CONFIGURAÇÃO DE TEMPLATE -->
+      <details class="card collapsible" open>
+        <summary class="card-summary">
+          <span class="card-title-inline">
+            <span class="step-badge">1</span>
+            <span>Template &amp; Busca Rápida</span>
+          </span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="field search-field">
+            <label for="templateSearch">Busca rápida de templates</label>
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="text" id="templateSearch" placeholder="Filtrar por nome (ex: Walk, Idle, Combo, Boss...)" autocomplete="off" />
+              <button type="button" class="search-clear" id="clearSearchBtn" aria-label="Limpar busca" hidden>×</button>
+            </div>
+            <div class="search-status" id="searchStatus" hidden></div>
+          </div>
+
+          <div class="field" id="categoryField">
+            <label>Categoria / Gênero</label>
+            <div class="cat-pills" id="categoryPills"></div>
+          </div>
+
+          <div class="field">
+            <label for="templateSelect">Template de Folha (Grade Adaptativa)</label>
+            <select id="templateSelect"></select>
+          </div>
+        </div>
+      </details>
+
+      <!-- ESTILO, REFERÊNCIA & FUNDO -->
+      <details class="card collapsible" open>
+        <summary class="card-summary">
+          <span class="card-title-inline">
+            <span class="step-badge">2</span>
+            <span>Estilo, Referência &amp; Chroma Key</span>
+          </span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="field">
+            <label for="styleSelect">Preset de Estilo Visual 16-bit</label>
+            <select id="styleSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="refModeSelect">Modo de Referência de Imagem</label>
+            <select id="refModeSelect">
+              <option value="single">Referência Única (1 imagem do personagem)</option>
+              <option value="dual">Referência Dupla PRO (Img 1: Personagem + Img 2: Folha-Âncora)</option>
+              <option value="none">Criação do Zero (sem imagem de referência)</option>
+            </select>
+            <div class="hint">Use "Referência Dupla" a partir da 2ª folha para travar altura, escala e paleta idênticas.</div>
+          </div>
+
+          <div class="field">
+            <label for="modelSelect">Otimização de Modelo Alvo</label>
+            <select id="modelSelect">
+              <option value="universal">Universal (Gemini + GPT Image)</option>
+              <option value="gemini">Gemini / Imagen (Nano Banana)</option>
+              <option value="gpt">ChatGPT / GPT Image (gpt-image-1)</option>
+            </select>
+          </div>
+
+          <div class="field" id="bgField">
+            <label>Fundo Inteligente (Chroma Key)</label>
+            <div class="bg-chips" id="bgChips">
+              <button type="button" class="bg-chip active" data-bg="magenta">
+                <span class="swatch" style="background:#FF00FF"></span> #FF00FF
+              </button>
+              <button type="button" class="bg-chip" data-bg="green">
+                <span class="swatch" style="background:#00FF00"></span> #00FF00
+              </button>
+              <button type="button" class="bg-chip" data-bg="black">
+                <span class="swatch" style="background:#000000"></span> #000000 VFX
+              </button>
+            </div>
+            <div class="hint">Use #00FF00 para roupas rosa/roxo e #000000 para VFX brilhantes (Additive).</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CONCEITO & OBSERVAÇÕES -->
+      <details class="card collapsible" open>
+        <summary class="card-summary">
+          <span class="card-title-inline">
+            <span class="step-badge">3</span>
+            <span>Conceito, Poder &amp; Detalhes</span>
+          </span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="field" id="dynamicField">
+            <label id="dynamicLabel" for="dynamicInput">Variável Dinâmica (Poder / Conceito / Tema)</label>
+            <input type="text" id="dynamicInput" placeholder="Ex: Fireball &amp; Flame Uppercut" />
+          </div>
+
+          <div class="field">
+            <label for="extraNotes">Detalhes Extras Opcionais (Arma, acessório, direção, observação)</label>
+            <textarea id="extraNotes" rows="2" placeholder="Ex: Keep red scarf flowing dynamically; preserve katana sheath on left hip."></textarea>
+          </div>
+        </div>
+      </details>
+
+      <!-- CONTROLES DE RIGIDEZ DE POSE & ANIMAÇÃO -->
+      <details class="card collapsible" open>
+        <summary class="card-summary">
+          <span class="card-title-inline">
+            <span class="step-badge">4</span>
+            <span>Rigidez de Pose &amp; Animação</span>
+          </span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="rigidity-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="toggleAnatomy" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span class="toggle-text">
+                <strong>Trava Anatômica &amp; Silhueta</strong>
+                <small>Distinguir membro frontal vs traseiro, sem inverter lados</small>
+              </span>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" id="toggleBaseline" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span class="toggle-text">
+                <strong>Linha do Chão Travada</strong>
+                <small>Foot Baseline Lock consistente em todas as fileiras</small>
+              </span>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" id="toggleSecondary" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span class="toggle-text">
+                <strong>Movimento Secundário Físico</strong>
+                <small>Cabelo, capa e faixas reagindo ao peso e velocidade</small>
+              </span>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" id="toggleAntiDup" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span class="toggle-text">
+                <strong>Anti-Duplicação de Frames</strong>
+                <small>Delta progressivo obrigatório entre quadros consecutivos</small>
+              </span>
+            </label>
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <!-- PAINEL DIREITO: MAPA DA GRADE & SAÍDA PRO -->
+    <section class="studio-main">
+      <!-- MAPA VISUAL DA GRADE INTERATIVO -->
+      <div class="card grid-card">
+        <div class="section-header">
+          <div class="card-title-inline">
+            <span class="step-badge accent-2">A</span>
+            <span>Mapa Visual da Grade <span class="subtle-hint">— clique em qualquer célula para editar</span></span>
+          </div>
+          <div class="grid-header-actions">
+            <button type="button" class="btn btn-sm btn-ghost" id="resetAllFramesBtn" hidden>Restaurar Todos</button>
+            <span id="gridBadge" class="badge badge-strong"></span>
+          </div>
+        </div>
+
+        <div class="meta-bar" id="metaBar"></div>
+
+        <div class="grid-stage" id="gridStage" data-chroma="magenta">
+          <div class="chroma-bar" id="chromaBar">
+            <span class="chroma-indicator">
+              <span class="chroma-dot" id="chromaDot"></span>
+              <span id="chromaLabel">Chroma Key: #FF00FF (Magenta)</span>
+            </span>
+            <span class="baseline-legend" id="baselineLegend">
+              <span class="baseline-sample"></span> Foot Baseline
+            </span>
+          </div>
+          <div class="grid-preview" id="gridPreview"></div>
+        </div>
+
+        <!-- EDITOR INLINE DE FRAME -->
+        <div class="frame-editor" id="frameEditor" hidden>
+          <div class="frame-editor-header">
+            <div class="frame-editor-title">
+              <span class="cell-num" id="editorFrameNum">#01</span>
+              <span class="phase-badge" id="editorPhaseBadge">IDLE</span>
+              <span id="editorFrameShort" class="editor-short-title"></span>
+            </div>
+            <div class="frame-editor-actions">
+              <button type="button" class="btn btn-sm" id="resetFrameBtn">Restaurar Padrão</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="closeEditorBtn">Fechar</button>
+            </div>
+          </div>
+          <label for="frameEditInput" class="editor-label" id="editorInputLabel">Descrição da pose deste frame (atualiza o prompt em tempo real):</label>
+          <textarea id="frameEditInput" rows="3" spellcheck="false"></textarea>
+        </div>
+
+        <div class="tip-box" id="tipBox"></div>
+      </div>
+
+      <!-- PAINEL DE SAÍDA PRO -->
+      <div class="card output-card">
+        <div class="output-header">
+          <div>
+            <div class="card-title-inline">
+              <span class="step-badge accent-2">B</span>
+              <span>Prompt Pronto para Copiar</span>
+            </div>
+            <div class="prompt-stats" id="promptStats">0 caracteres · 0 palavras</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="downloadBtn">⬇ Baixar .txt</button>
+            <button type="button" class="btn btn-primary" id="copyBtn">📋 Copiar Prompt</button>
+          </div>
+        </div>
+
+        <textarea id="promptOutput" spellcheck="false" aria-label="Prompt gerado"></textarea>
+
+        <!-- CHECKLIST ANTI-ERRO -->
+        <details class="checklist-box">
+          <summary class="checklist-summary">
+            <span>🛡 Checklist Anti-Erro (Gemini / Imagen &amp; GPT Image)</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="checklist-content">
+            <ul>
+              <li><strong>Folha-Âncora primeiro:</strong> Gere primeiro o Sprite Âncora (Módulo 0) ou o Idle 8f, salve o melhor resultado e use <em>Referência Dupla PRO</em> em todas as folhas seguintes.</li>
+              <li><strong>Proporção compatível:</strong> Configure o gerador no Aspect Ratio indicado na barra da grade (ex.: <code>16:9</code> para 4×2, <code>4:3</code> para 4×3, <code>1:1</code> para 4×4 ou 1×1) para evitar sprites esmagados.</li>
+              <li><strong>Chroma Key sem conflito:</strong> Se o personagem usa rosa, roxo ou magenta na roupa/cabelo, troque o fundo para <code>#00FF00</code>. Para golpes/projéteis brilhantes, use <code>#000000</code>.</li>
+              <li><strong>Prompt em inglês = maior precisão:</strong> Tanto Gemini quanto GPT Image seguem melhor instruções espaciais e anatômicas em inglês. Use o modo Português para revisar ou traduzir.</li>
+              <li><strong>Sem vazamento entre células:</strong> Se um golpe longo encostar na célula vizinha, clique na célula no Mapa da Grade e peça um alcance ligeiramente mais compacto ou adicione margem extra nas observações.</li>
+              <li><strong>Pós-processamento limpo:</strong> Após gerar, valide no seu editor de sprites (Aseprite / Godot / Unity) se a linha dos pés está alinhada; pequenas correções de 1–2px são normais.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
